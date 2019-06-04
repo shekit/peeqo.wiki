@@ -5,12 +5,12 @@
 2. [Assemble Peeqo](#step-2-assemble-peeqo)
 3. [Post Assembly Setup](#step-3-post-assembly-setup)
 
-## Step 0: Unboxing
+# Step 0: Unboxing
 
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/bxs5D1jEqhg/0.jpg)](http://www.youtube.com/watch?v=bxs5D1jEqhg "Step 0: Unboxing Peeqo")<br/>
 *Click on the image above to view the video*
 
-## Step 1: Pre-Assembly Setup
+# Step 1: Pre-Assembly Setup
 
 1. Download Peeqo Image <a href="https://drive.google.com/file/d/1FCyEI76DlH72MTe-Vxs9MDomqwWjWkvm/view?usp=sharing">here</a> (~16GB)
 2. Download Etcher <a href="https://www.balena.io/etcher/">https://www.balena.io/etcher/</a>
@@ -19,7 +19,7 @@
 5. Select `peeqo.dmg` from your computer
 6. Flash to micro SD card using BalenaEtcher
 
-## Step 2: Assemble Peeqo
+# Step 2: Assemble Peeqo
 
 Click on each image to view the video of that step
 
@@ -77,4 +77,44 @@ Click on each image to view the video of that step
 18. **Completing the build**<br/>
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/dAsTdcBwADM/0.jpg)](http://www.youtube.com/watch?v=dAsTdcBwADM "Step 18: Completing the build")
 
-## Step 3: Post Assembly Setup
+# Step 3: Post Assembly Setup
+
+1. **Plug in 12V DC adapter and power up Peeqo**
+2. **Connect to Peeqo network:**
+  * From your computer, search for 'Peeqo' wifi network
+  * Connect to this network
+  * This network might take a few minutes to show up
+3. **Complete Initial Setup from your computer:**
+  * Copy over wakeword file named “Peeqo.pmdl”
+    * `scp path/to/file/on/your/computer/Peeqo.pmdl pi@192.168.1.1:~/peeqo/electron/app/config/`
+    * When prompted, enter password: `peeqo`
+  * Copy over dialogflow key file:
+    * `scp path/to/file/on/your/computer/dialogflow.json pi@192.168.1.1:~/peeqo/electron/app/config/`
+    * When prompted, enter password: `peeqo`
+4. **Complete setup on Peeqo:**
+  * SSH into Peeqo:
+    * `ssh -lpi 192.168.1.1`
+    * Enter password: `peeqo`
+  * Duplicate `config-dev.js` file to `config.js`
+    * `cp /peeqo/electron/app/config/config-dev.js /peeqo/electron/app/config/config.js`
+  * Edit `config.js` file in `~/peeqo/electron/app/config/`
+    * `nano ~/peeqo/electron/app/config/config.js`
+    * Enter/edit dialogflow Project id in `speech.projectId`
+    * Enter/edit dialogflow key file name in `speech.dialogflowKey`. It should be <filename>.json
+    * Enter openweather api key in `openweather.key`
+    * Edit `openweather.city` to your city
+    * Edit spotify keys if required
+  * Setup wifi:
+    * `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`
+    * Add in your wifi network SSID 
+    * Add in your wifi network password
+  * Replace Peeqo adhoc network with wifi network
+    * `sudo cp /etc/network/interfaces-wifi /etc/network/interfaces`
+5. **Start app on startup:**
+  * `sudo nano /etc/xdg/lxsession/LXDE-pi/autostart`
+    * Add the following to end of file:
+      * `@/home/pi/peeqo/scripts/launch.sh`
+
+6. **Reboot peeqo:**
+  * `sudo reboot -h now`
+
