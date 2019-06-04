@@ -14,11 +14,11 @@
 
 # Step 1: Pre-Assembly Setup
 
-1. Download Peeqo Image <a href="">here</a> (~16GB)
+1. Download & unzip Peeqo Image <a href="">here</a> (~5GB)
 2. Download Etcher <a href="https://www.balena.io/etcher/">https://www.balena.io/etcher/</a>
-3. Insert included micro SD card into your computer (minimum 16GB)
+3. Insert included micro SD card into your computer (minimum 8GB)
 4. Launch BalenaEtcher
-5. Select `peeqo.dmg` from your computer
+5. Select `peeqo.img` from your computer
 6. Flash to micro SD card using BalenaEtcher
 
 # Step 2: Assemble Peeqo
@@ -130,6 +130,13 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
     * `scp path/to/file/on/your/computer/dialogflow.json pi@192.168.1.1:~/peeqo/electron/app/config/`
     * When prompted, enter password: `peeqo`
 4. **Complete setup on Peeqo:**
+  * SSH into Peeqo:
+    * `ssh -lpi 192.168.1.1`
+    * Enter password: `peeqo`
+  * Expand Filesystem:
+    * sudo raspi-config
+    * Expand Filesystem -> Yes
+    * sudo reboot -h now
   * SSH into Peeqo:
     * `ssh -lpi 192.168.1.1`
     * Enter password: `peeqo`
