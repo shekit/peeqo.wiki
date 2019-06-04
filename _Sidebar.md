@@ -1,5 +1,3 @@
- [Home](Home)
+[Home](Home)
 
-# Assembly Instructions
-
-[Step 0: Unboxing](Unboxing) 
+[Assembly Instructions](Assembly)
