@@ -14,7 +14,7 @@
 
 # Step 1: Pre-Assembly Setup
 
-1. Download Peeqo Image <a href="https://drive.google.com/file/d/1FCyEI76DlH72MTe-Vxs9MDomqwWjWkvm/view?usp=sharing">here</a> (~16GB)
+1. Download Peeqo Image <a href="">here</a> (~16GB)
 2. Download Etcher <a href="https://www.balena.io/etcher/">https://www.balena.io/etcher/</a>
 3. Insert included micro SD card into your computer (minimum 16GB)
 4. Launch BalenaEtcher
