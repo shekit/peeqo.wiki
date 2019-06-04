@@ -14,7 +14,7 @@
 
 # Step 1: Pre-Assembly Setup
 
-1. Download & unzip Peeqo Image <a href="">here</a> (~5GB)
+1. Download & unzip Peeqo Image <a href="https://drive.google.com/open?id=1xvUP6Ww2qsi4n55GNq_LToh-BLTA0COZ">here</a> (~2GB download)
 2. Download Etcher <a href="https://www.balena.io/etcher/">https://www.balena.io/etcher/</a>
 3. Insert included micro SD card into your computer (minimum 8GB)
 4. Launch BalenaEtcher
@@ -163,3 +163,4 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 6. **Reboot peeqo:**
   * `sudo reboot -h now`
 
+If you have followed all the steps correctly, your peeqo should now connect to your wifi network and boot up directly into the Peeqo application.
