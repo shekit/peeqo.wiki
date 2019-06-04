@@ -81,7 +81,7 @@ Click on each image to view the video of that step
 
 # Step 3: Setup Wakeword
 
-Peeqo uses snowboy for offline on-device wakeword detection. Follow these steps to get him to respond to you saying Peeqo.
+Peeqo uses snowboy for offline on-device wakeword detection. Follow these steps on your computer/dev machine to get him to respond to you saying Peeqo.
 
 1. Go to <a href="https://snowboy.kitt.ai/dashboard" target="_blank">https://snowboy.kitt.ai/dashboard</a>
 2. Login using Google/Github/Facebook
@@ -98,7 +98,7 @@ Peeqo uses snowboy for offline on-device wakeword detection. Follow these steps 
 
 # Step 4: Setup Dialogflow
 
-Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with another service of your choice later. 
+Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with another service of your choice later. Follow these steps on your computer/dev machine 
 
 1. Go to <a href="http://dialogflow.com" target="_blank">dialogflow.com</a>
 2. Click on “Go to console” in top right and login using your google id
