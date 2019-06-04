@@ -3,7 +3,9 @@
 0. [Unboxing](#step-0-unboxing)
 1. [Pre-Assembly Setup](#step-1-pre-assembly-setup)
 2. [Assemble Peeqo](#step-2-assemble-peeqo)
-3. [Post Assembly Setup](#step-3-post-assembly-setup)
+3. [Setup Wakeword](#step-3-setup-wakeword)
+4. [Setup Dialogflow](#step-4-setup-dialogflow)
+5. [Post Assembly Setup](#step-5-post-assembly-setup)
 
 # Step 0: Unboxing
 
@@ -77,7 +79,43 @@ Click on each image to view the video of that step
 18. **Completing the build**<br/>
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/dAsTdcBwADM/0.jpg)](http://www.youtube.com/watch?v=dAsTdcBwADM "Step 18: Completing the build")
 
-# Step 3: Post Assembly Setup
+# Step 3: Setup Wakeword
+
+Peeqo uses snowboy for offline on-device wakeword detection. Follow these steps to get him to respond to you saying Peeqo.
+
+1. Go to <a href="https://snowboy.kitt.ai/dashboard" target="_blank">https://snowboy.kitt.ai/dashboard</a>
+2. Login using Google/Github/Facebook
+3. Type “Peeqo” in the “Search Hotwords” text box & hit enter. Only one result should turn up
+4. Click on the microphone icon near the Peeqo search result
+5. Click “Record my voice” in the popup that opens
+6. Follow the instructions and record yourself saying Peeqo three times. You will need to allow the browser microphone access
+7. Click on “Test the model”
+8. Enter the details on the left and say “Peeqo” a couple of times till it says “Test Successful”
+9. The model is now trained to respond to only you saying Peeqo
+10. Click on “Save and download”. 
+11. This will create a file called `Peeqo.pmdl`.
+12. You will use this file later on in Step 5: Post assembly setup
+
+# Step 4: Setup Dialogflow
+
+Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with another service of your choice later. 
+
+1. Go to <a href="http://dialogflow.com" target="_blank">dialogflow.com</a>
+2. Click on “Go to console” in top right and login using your google id
+3. Grant permissions, select Country and accept terms & conditions
+4. Click “Create Agent”
+5. Enter “Peeqo” in agent name and click “Create”. Change language and time zone if required. Make sure to leave the default option of “Create a new Google project” selected
+6. Once created, click on the cog icon near the agent name in the left hand menu to open agent settings
+7. Click on Export and Import > Import from Zip
+8. Drag and drop `/electron/app/config/dialogflow-agent.zip` from this repo. Type IMPORT in the text box and click Import to upload this agent
+9. In the General settings of your agent, make a note of the “Project ID”. You will need this in Step 5: Post assembly setup
+10. Click on the link labeled Service Account. This will take you to your google cloud console page
+11. In the cloud console page, click on the three vertical dots in the Action column of this Service Account and select “Create Key”
+12. Make sure JSON is selected and click create.
+13. This will download a JSON file to your computer. Keep it safe and never share it. Rename this file `dialogflow.json`. You will need this in Step 5: Post assembly setup
+14. This agent should give you a good starting of some existing responses. You can now add your own responses and intents to it on dialogflow to add functionality. Go to <a href="https://dialogflow.com/docs/getting-started" target="_blank">https://dialogflow.com/docs/getting-started</a> to learn more.
+
+# Step 5: Post Assembly Setup
 
 1. **Plug in 12V DC adapter and power up Peeqo**
 2. **Connect to Peeqo network:**
@@ -85,10 +123,10 @@ Click on each image to view the video of that step
   * Connect to this network
   * This network might take a few minutes to show up
 3. **Complete Initial Setup from your computer:**
-  * Copy over wakeword file named “Peeqo.pmdl”
+  * Copy over wakeword file named `Peeqo.pmdl` from Step 3: Setup Wakeword
     * `scp path/to/file/on/your/computer/Peeqo.pmdl pi@192.168.1.1:~/peeqo/electron/app/config/`
     * When prompted, enter password: `peeqo`
-  * Copy over dialogflow key file:
+  * Copy over dialogflow key file from Step 4: Setup Dialogflow
     * `scp path/to/file/on/your/computer/dialogflow.json pi@192.168.1.1:~/peeqo/electron/app/config/`
     * When prompted, enter password: `peeqo`
 4. **Complete setup on Peeqo:**
@@ -99,8 +137,8 @@ Click on each image to view the video of that step
     * `cp /peeqo/electron/app/config/config-dev.js /peeqo/electron/app/config/config.js`
   * Edit `config.js` file in `~/peeqo/electron/app/config/`
     * `nano ~/peeqo/electron/app/config/config.js`
-    * Enter/edit dialogflow Project id in `speech.projectId`
-    * Enter/edit dialogflow key file name in `speech.dialogflowKey`. It should be <filename>.json
+    * Enter/edit dialogflow Project id in `speech.projectId` (from Step 4: Setup Dialogflow)
+    * Enter/edit dialogflow key file name in `speech.dialogflowKey`. It should be <filename>.json (from Step 4: Setup Dialogflow)
     * Enter openweather api key in `openweather.key`
     * Edit `openweather.city` to your city
     * Edit spotify keys if required
