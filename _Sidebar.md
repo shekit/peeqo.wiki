@@ -2,4 +2,4 @@
 
 [Assembly Instructions](Assembly)
 
-[Setup Dev Machine](Assembly)
+[Setup Dev Machine](setting-up-dev-machine)
