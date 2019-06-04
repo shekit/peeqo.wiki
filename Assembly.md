@@ -135,13 +135,13 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
     * Enter password: `peeqo`
   * Expand Filesystem:
     * sudo raspi-config
-    * Expand Filesystem -> Yes
-    * sudo reboot -h now
+    * Advanced Options -> Expand Filesystem -> Yes
+    * sudo reboot -h now or Select Yes when asked to reboot
   * SSH into Peeqo:
     * `ssh -lpi 192.168.1.1`
     * Enter password: `peeqo`
   * Duplicate `config-dev.js` file to `config.js`
-    * `cp /peeqo/electron/app/config/config-dev.js /peeqo/electron/app/config/config.js`
+    * `cp ~/peeqo/electron/app/config/config-dev.js ~/peeqo/electron/app/config/config.js`
   * Edit `config.js` file in `~/peeqo/electron/app/config/`
     * `nano ~/peeqo/electron/app/config/config.js`
     * Enter/edit dialogflow Project id in `speech.projectId` (from Step 4: Setup Dialogflow)
