@@ -69,7 +69,8 @@ Click on each image to view the video of that step
 14. **Placing the circuit in the head**<br/>
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/yE4vAcCPYdE/0.jpg)](http://www.youtube.com/watch?v=yE4vAcCPYdE "Step 14: Placing the circuit in the head")
 
-15. **Adding the top half of the head**<br/>
+15. **Adding the top half of the head**<br/><br/>
+At this stage you should have atleast 9 hex nuts (you might have a few more since I added some spares). Incase you have less than 9, skip adding the two hex nuts on the circuit screws I mention at the 15 second mark in the video to act as standoffs.<br/>
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/_rUKeINSQF4/0.jpg)](http://www.youtube.com/watch?v=_rUKeINSQF4 "Step 15: Adding the top half of the head")
 
 16. **Adding the LED ring**<br/>
