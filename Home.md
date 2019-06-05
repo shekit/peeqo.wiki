@@ -4,4 +4,6 @@ Here we'll document everything about Peeqo including assembly, setup instruction
 
 **Use the sidebar on the right to navigate**
 
+Join the [discord](http://bit.ly/2HLtxez) server
+
 Get on the waitlist for a peeqo dev kit? Enter your email here - http://bit.ly/2TyocgY
