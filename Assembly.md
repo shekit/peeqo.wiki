@@ -39,7 +39,6 @@ Click on each image to view the video of that step
 
 5. **Attaching servo brackets to the base**<br/><br/>
 **Note:** In the video I use only 6 8mm screws to bolt the brackets to the base, even though the video states 12 screws. I found 2 screws per bracket to be sufficient(for a total of 6 screws) but feel free to use all 12 screws if you like(4 per bracket)<br/>
-
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/AuUl0MYjhFw/0.jpg)](http://www.youtube.com/watch?v=AuUl0MYjhFw "Step 5: Attaching servo brackets to the base")
 
 6. **Attaching the servos to the base**<br/>
