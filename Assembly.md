@@ -149,9 +149,9 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
     * `nano ~/peeqo/electron/app/config/config.js`
     * Enter/edit dialogflow Project id in `speech.projectId` (from Step 4: Setup Dialogflow)
     * Enter/edit dialogflow key file name in `speech.dialogflowKey`. It should be <filename>.json (from Step 4: Setup Dialogflow)
-    * Enter openweather api key in `openweather.key`
+    * Enter openweather api key in `openweather.key` (go to external apis in sidebar for more details on getting your key)
     * Edit `openweather.city` to your city
-    * Edit spotify keys if required
+    * Edit spotify keys if required (Go to external apis in sidebar for more details on getting your key)
   * Setup wifi:
     * `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`
     * Add in your wifi network SSID 
