@@ -120,6 +120,11 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 
 # Step 5: Post Assembly Setup
 
+# IMPORTANT!!!:
+## Please hold off on completing this step, this step has issues and is being reworked
+
+### DO NOT COMPLETE
+
 1. **Plug in 12V DC adapter and power up Peeqo**
 2. **Connect to Peeqo network:**
   * From your computer, search for 'Peeqo' wifi network
