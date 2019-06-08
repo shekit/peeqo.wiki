@@ -204,7 +204,7 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 7. **Reboot peeqo:**
   * `sudo reboot -h now`
 
-8. Try some commands from:
+8. Try some commands:
   * [Commands](commands)
 9. Add your own commands:
   * Tutorial **coming soon**
