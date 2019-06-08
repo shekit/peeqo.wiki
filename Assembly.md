@@ -207,15 +207,16 @@ If you have followed all the steps correctly, your peeqo should now connect to y
 
 # Step 8: Debugging:
 
-1. The best way to see what is wrong is to open the console in the peeqo application to see the errors
+1. The best way to see what is wrong is to open the javascript console in the peeqo application to see the errors
 2. There are a few ways you can do this:
-  a. Plug a keyboard into Peeqo. While the peeqo application is open, hit F12. This should open the console window. 
-  b. Launch the application in debug mode with keyboard:
+  * **Hit F12**
+    * Plug a keyboard into Peeqo. While the peeqo application is open, hit F12. This should open the console window. This will not work if the error has occurred before the F12 code could run such as missing files or imports 
+  * **Launch the application in debug mode with keyboard:**
     * Plug in a keyboard/mouse into Peeqo. Hit Alt+F4 to kill the current application (if its open).
     * Open the terminal on the pi:
       * `cd ~/peeqo/electron/`
       * `npm run debug`
-  c. Launch application in debug mode with SSH:
+  * **Launch application in debug mode with SSH:**
     * `ssh pi@<ip_address>`
     * Kill existing peeqo application (if it is running)
       * `ps aux | grep electron`
