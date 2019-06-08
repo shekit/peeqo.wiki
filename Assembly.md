@@ -88,6 +88,10 @@ Click on each image to view the video of that step
 
 # Step 3: Setup Wakeword
 
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/SCEANUkF8NY/0.jpg)](http://www.youtube.com/watch?v=SCEANUkF8NY "Step 3: Setup wakeword")<br/>
+
+*Watch video or follow instructions below*
+
 Peeqo uses snowboy for offline on-device wakeword detection. Follow these steps on your computer/dev machine to get him to respond to you saying Peeqo.
 
 1. Go to <a href="https://snowboy.kitt.ai/dashboard" target="_blank">https://snowboy.kitt.ai/dashboard</a>
@@ -104,6 +108,8 @@ Peeqo uses snowboy for offline on-device wakeword detection. Follow these steps 
 12. You will use this file later
 
 # Step 4: Setup Dialogflow
+
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/dAxN5nrUSiQ/0.jpg)](http://www.youtube.com/watch?v=dAxN5nrUSiQ "Step 4: Setup dialogflow")<br/>
 
 Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with another service of your choice later. Follow these steps on your computer/dev machine 
 
@@ -138,6 +144,8 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 4. This will generate an API key and display it to you. You will use this key in a following step.
 
 # Step 7: Software Setup
+
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/7VBy3qYB4Wg/0.jpg)](http://www.youtube.com/watch?v=7VBy3qYB4Wg "Step 7: Software setup")<br/>
 
 1. **Plug in 12V DC adapter and power up Peeqo**
 2. **Connect to Peeqo network:**
