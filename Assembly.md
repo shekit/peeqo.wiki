@@ -9,6 +9,7 @@
 6. [Setup GIF API](#step-6-setup-giphy-api)
 7. [Software Setup](#step-7-software-setup)
 8. [Debugging](#step-8-debugging)
+9. [Shutdown](#step-9-shutdown)
 
 # Step 0: Unboxing
 
@@ -226,3 +227,10 @@ If you have followed all the steps correctly, your peeqo should now connect to y
     * `cd ~/peeqo/electron/`
     * `DISPLAY=:0 npm run debug` 
     * This will open the application on the pi. Hit Ctrl+c in ssh terminal to kill the application.
+
+# Step 9: Shutdown:
+
+* **IMPORTANT** It's important to shut down the pi gracefully to prevent any potential SD card corruption issues
+* You can shut down Peeqo in a few ways:
+  * Long pressing the button on the rear right side (when Peeqo is facing you). This will work only if the Peeqo app is running.
+  * SSH into peeqo or plug a keyboard in and run: `sudo shutdown -h now`
