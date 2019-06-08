@@ -5,7 +5,8 @@
 2. [Assemble Peeqo](#step-2-assemble-peeqo)
 3. [Setup Wakeword](#step-3-setup-wakeword)
 4. [Setup Dialogflow](#step-4-setup-dialogflow)
-5. [Post Assembly Setup](#step-5-post-assembly-setup)
+5. [Setup Weather API](#step-5-setup-openweather-api)
+6. [Setup GIF API](#step-6-setup-giphy-api)
 
 # Step 0: Unboxing
 
@@ -97,7 +98,7 @@ Peeqo uses snowboy for offline on-device wakeword detection. Follow these steps 
 9. The model is now trained to respond to only you saying Peeqo
 10. Click on “Save and download”. 
 11. This will create a file called `Peeqo.pmdl`.
-12. You will use this file later on in Step 5: Post assembly setup
+12. You will use this file later
 
 # Step 4: Setup Dialogflow
 
@@ -115,28 +116,46 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 10. Click on the link labeled Service Account. This will take you to your google cloud console page
 11. In the cloud console page, click on the three vertical dots in the Action column of this Service Account and select “Create Key”
 12. Make sure JSON is selected and click create.
-13. This will download a JSON file to your computer. Keep it safe and never share it. Rename this file `dialogflow.json`. You will need this in Step 5: Post assembly setup
+13. This will download a JSON file to your computer. Keep it safe and never share it. Rename this file `dialogflow.json`. You will need this later
 14. This agent should give you a good starting of some existing responses. You can now add your own responses and intents to it on dialogflow to add functionality. Go to <a href="https://dialogflow.com/docs/getting-started" target="_blank">https://dialogflow.com/docs/getting-started</a> to learn more.
 
-# Step 5: Post Assembly Setup
+# Step 5: Setup Openweather API
 
-# IMPORTANT!!!:
-## Please hold off on completing this step, this step has issues and is being reworked
+1. Peeqo uses openweather api for weather updates
+2. You can get a free api key by going to https://openweathermap.org/appid and signing up
+3. You will need this key in a later step
 
-### DO NOT COMPLETE
+# Step 6: Setup Giphy API:
+
+**NOTE** It seems Giphy has cut off access to its public api key, so you will need to get a free api key by following these steps
+
+1. Go to https://developers.giphy.com/
+2. Click on 'Create An App' and signup or login
+3. Enter any name for 'Your App Name' and a short description under 'App Description' and click 'Create New App'
+4. This will generate an API key and display it to you. You will use this key in a following step.
+
+# Step 7: Final Setup
 
 1. **Plug in 12V DC adapter and power up Peeqo**
 2. **Connect to Peeqo network:**
-  * From your computer, search for 'Peeqo' wifi network
-  * Connect to this network
-  * This network might take a few minutes to show up
+  * **MAC/LINUX USERS**
+    * From your computer, search for 'Peeqo' wifi network
+    * Connect to this network
+    * This network might take a few minutes to show up
+  * **WINDOWS USERS** 
+    * In windows 8.1 and windows 10, they have removed the ability to connect to ad hoc networks. You can try the steps at this [link](https://globalcache.zendesk.com/hc/en-us/articles/114094165352-FAQ-Windows-8-1-and-Windows-10-AdHoc-network-support-solution) to see if it works for you, but results have been mixed.
+    * Alternative: Pop peeqo's head and plug in a USB keyboard and mouse into the two vertical USB ports and enter the commands into the terminal on the pi directly instead of through ssh
+    * For copying files over, plug a USB drive into one of the vertical ports on Peeqo and use a mouse and the GUI to copy the required files to their location
+
 3. **Complete Initial Setup from your computer:**
   * Copy over wakeword file named `Peeqo.pmdl` from Step 3: Setup Wakeword
     * `scp path/to/file/on/your/computer/Peeqo.pmdl pi@192.168.1.1:~/peeqo/electron/app/config/`
     * When prompted, enter password: `peeqo`
+    * If you have a thumb drive with `Peeqo.pmdl` plugged in, paste `Peeqo.pmdl` in `/home/pi/peeqo/electron/app/config`
   * Copy over dialogflow key file from Step 4: Setup Dialogflow
     * `scp path/to/file/on/your/computer/dialogflow.json pi@192.168.1.1:~/peeqo/electron/app/config/`
     * When prompted, enter password: `peeqo`
+    * Thumb drive users, see note above and repeat for this file
 4. **Complete setup on Peeqo:**
   * SSH into Peeqo:
     * `ssh -lpi 192.168.1.1`
@@ -153,22 +172,29 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
   * Edit `config.js` file in `~/peeqo/electron/app/config/`
     * `nano ~/peeqo/electron/app/config/config.js`
     * Enter/edit dialogflow Project id in `speech.projectId` (from Step 4: Setup Dialogflow)
-    * Enter/edit dialogflow key file name in `speech.dialogflowKey`. It should be <filename>.json (from Step 4: Setup Dialogflow)
-    * Enter openweather api key in `openweather.key` (go to external apis in sidebar for more details on getting your key)
+    * Enter/edit dialogflow key file name in `speech.dialogflowKey`. It should be named `dialogflow.json` (from Step 4: Setup Dialogflow)
+    * Enter openweather api key in `openweather.key` (from Step 5: Setup Openweather API)
     * Edit `openweather.city` to your city
-    * Edit spotify keys if required (Go to external apis in sidebar for more details on getting your key)
+    * Enter Giphy api key in `giphy.key` (from Step 6: Setup Giphy API)
   * Setup wifi:
     * `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`
     * Add in your wifi network SSID 
     * Add in your wifi network password
   * Replace Peeqo adhoc network with wifi network
     * `sudo cp /etc/network/interfaces-wifi /etc/network/interfaces`
-5. **Start app on startup:**
+5. **Pull latest changes from github**
+  * `sudo reboot -h now`
+  * SSH into the pi or use the terminal on the pi (if you have a keyboard/mouse plugged in directly):
+    * **NOTE** to find the IP address of the pi, the easiest way would be to plug in a keyboard/mouse, open the terminal on the pi and enter `ifconfig wlan0`. The inet address is your pi's IP which you can use to SSH into the pi from a computer connected to the same network
+    * You can also see the IP address of your computer. The IP address assigned to the PI by your router is likely in the neighbourhood of your computer.
+  * `cd ~/peeqo/`
+  * `git pull`
+6. **Start app on startup:**
   * `sudo nano /etc/xdg/lxsession/LXDE-pi/autostart`
     * Add the following to end of file:
       * `@/home/pi/peeqo/scripts/launch.sh`
 
-6. **Reboot peeqo:**
+7. **Reboot peeqo:**
   * `sudo reboot -h now`
 
 If you have followed all the steps correctly, your peeqo should now connect to your wifi network and boot up directly into the Peeqo application.
