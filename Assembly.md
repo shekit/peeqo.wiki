@@ -113,7 +113,7 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 6. Once created, click on the cog icon near the agent name in the left hand menu to open agent settings
 7. Click on Export and Import > Import from Zip
 8. Drag and drop `/electron/app/config/dialogflow-agent.zip` from this repo. Type IMPORT in the text box and click Import to upload this agent
-9. In the General settings of your agent, make a note of the “Project ID”. You will need this in Step 5: Post assembly setup
+9. In the General settings of your agent, make a note of the “Project ID”. You will need this in a later step.
 10. Click on the link labeled Service Account. This will take you to your google cloud console page
 11. In the cloud console page, click on the three vertical dots in the Action column of this Service Account and select “Create Key”
 12. Make sure JSON is selected and click create.
@@ -122,16 +122,16 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 
 # Step 5: Setup Openweather API
 
-1. Peeqo uses openweather api for weather updates
-2. You can get a free api key by going to https://openweathermap.org/appid and signing up
-3. You will need this key in a later step
+1. Peeqo uses openweather api for current weather updates
+2. You can get a free api key by going to https://openweathermap.org/appid and signing up. A key will be emailed to you.
+3. Copy/make note of this key. You will need this key in a later step
 
 # Step 6: Setup Giphy API:
 
 **NOTE** It seems Giphy has cut off access to its public api key, so you will need to get a free api key by following these steps
 
 1. Go to https://developers.giphy.com/
-2. Click on 'Create An App' and signup or login
+2. Click on 'Create An App' and signup
 3. Enter any name for 'Your App Name' and a short description under 'App Description' and click 'Create New App'
 4. This will generate an API key and display it to you. You will use this key in a following step.
 
@@ -152,12 +152,13 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
   * Copy over wakeword file named `Peeqo.pmdl` from Step 3: Setup Wakeword
     * `scp path/to/file/on/your/computer/Peeqo.pmdl pi@192.168.1.1:~/peeqo/electron/app/config/`
     * When prompted, enter password: `peeqo`
-    * If you have a thumb drive with `Peeqo.pmdl` plugged in, paste `Peeqo.pmdl` in `/home/pi/peeqo/electron/app/config`
+    * If you have a thumb drive with `Peeqo.pmdl` plugged in, paste `Peeqo.pmdl` in `/home/pi/peeqo/electron/app/config/`
   * Copy over dialogflow key file from Step 4: Setup Dialogflow
     * `scp path/to/file/on/your/computer/dialogflow.json pi@192.168.1.1:~/peeqo/electron/app/config/`
     * When prompted, enter password: `peeqo`
     * Thumb drive users, see note above and repeat for this file
 4. **Complete setup on Peeqo:**
+  **NOTE** If you are using a keyboard plugged directly in, run all the steps (except the ssh ones) directly in the terminal on the pi
   * SSH into Peeqo:
     * `ssh -lpi 192.168.1.1`
     * Enter password: `peeqo`
@@ -183,11 +184,13 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
     * Add in your wifi network password
   * Replace Peeqo adhoc network with wifi network
     * `sudo cp /etc/network/interfaces-wifi /etc/network/interfaces`
+    * Following this, the pi will no longer broadcast an ad-hoc network but will connect to your wifi network instead
 5. **Pull latest changes from github**
   * `sudo reboot -h now`
   * SSH into the pi or use the terminal on the pi (if you have a keyboard/mouse plugged in directly):
     * **NOTE** to find the IP address of the pi, the easiest way would be to plug in a keyboard/mouse, open the terminal on the pi and enter `ifconfig wlan0`. The inet address is your pi's IP which you can use to SSH into the pi from a computer connected to the same network
-    * You can also see the IP address of your computer. The IP address assigned to the PI by your router is likely in the neighbourhood of your computer.
+    * You can also see the IP address of your computer. The IP address assigned to the PI by your router is likely in the neighbourhood of your computer. Try incrementing your computer's IP by one till you find your PI's IP
+    * `ssh pi@<ip_address>`
   * `cd ~/peeqo/`
   * `git pull`
 6. **Start app on startup:**
