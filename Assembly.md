@@ -8,6 +8,7 @@
 5. [Setup Weather API](#step-5-setup-openweather-api)
 6. [Setup GIF API](#step-6-setup-giphy-api)
 7. [Software Setup](#step-7-software-setup)
+8. [Debugging](#step-8-debugging)
 
 # Step 0: Unboxing
 
@@ -157,7 +158,7 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
     * `scp path/to/file/on/your/computer/dialogflow.json pi@192.168.1.1:~/peeqo/electron/app/config/`
     * When prompted, enter password: `peeqo`
     * Thumb drive users, see note above and repeat for this file
-4. **Complete setup on Peeqo:**
+4. **Complete setup on Peeqo:**<br/>
   **NOTE** If you are using a keyboard plugged directly in, run all the steps (except the ssh ones) directly in the terminal on the pi
   * SSH into Peeqo:
     * `ssh -lpi 192.168.1.1`
@@ -203,3 +204,20 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
   * `sudo reboot -h now`
 
 If you have followed all the steps correctly, your peeqo should now connect to your wifi network and boot up directly into the Peeqo application.
+
+# Step 8: Debugging:
+
+1. The best way to see what is wrong is to open the console in the peeqo application to see the errors
+2. There are a few ways you can do this:
+  a. Plug a keyboard into Peeqo. While the peeqo application is open, hit F12. This should open the console window. 
+  b. Launch the application is debug mode:
+    * Plug in a keyboard/mouse into Peeqo. Hit Alt+F4 to kill the current application (if its open).
+    * Open the terminal on the pi:
+      * `cd ~/peeqo/electron/`
+      * `npm run debug`
+  c. SSH into the pi and launch debug mode:
+    * `ssh pi@<ip_address>`
+    * `cd ~/peeqo/electron/`
+    * `DISPLAY=:0 npm run debug` 
+    * This will open the application on the pi. Hit Ctrl+c in ssh terminal to kill the application.
+    * **NOTE:** Make sure the application is not already running on the pi. If it is, you will need to kill it via ssh first.
