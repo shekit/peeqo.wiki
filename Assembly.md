@@ -210,7 +210,7 @@ If you have followed all the steps correctly, your peeqo should now connect to y
 1. The best way to see what is wrong is to open the javascript console in the peeqo application to see the errors
 2. There are a few ways you can do this:
   * **Hit F12**
-    * Plug a keyboard into Peeqo. While the peeqo application is open, hit F12. This should open the console window. This will not work if the error has occurred before the F12 code could run such as missing files or imports 
+    * Plug a keyboard into Peeqo. While the peeqo application is open, hit F12. This should open the console window. This will not work if the error has occurred before the F12 code could run such as errors caused by missing files or imports 
   * **Launch the application in debug mode with keyboard:**
     * Plug in a keyboard/mouse into Peeqo. Hit Alt+F4 to kill the current application (if its open).
     * Open the terminal on the pi:
