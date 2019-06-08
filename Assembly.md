@@ -219,6 +219,8 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 
 # Step 8: Debugging:
 
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/Wroeylmtp5E/0.jpg)](http://www.youtube.com/watch?v=Wroeylmtp5E "Step 8: Debugging")<br/>
+
 1. The best way to see what is wrong is to open the javascript console in the peeqo application to see the errors
 2. There are a few ways you can do this:
   * **Hit F12**
