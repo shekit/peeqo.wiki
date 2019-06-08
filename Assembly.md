@@ -204,7 +204,10 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 7. **Reboot peeqo:**
   * `sudo reboot -h now`
 
-If you have followed all the steps correctly, your peeqo should now connect to your wifi network and boot up directly into the Peeqo application.
+8. Try some commands from:
+  * [Commands](commands)
+9. Add your own commands:
+  * Tutorial **coming soon**
 
 # Step 8: Debugging:
 
