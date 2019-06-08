@@ -16,7 +16,7 @@
 
 # Step 1: Pre-Assembly Setup
 
-1. Download & unzip Peeqo Image <a href="https://drive.google.com/open?id=1xvUP6Ww2qsi4n55GNq_LToh-BLTA0COZ">here</a> (~2GB download)
+1. Download & unzip Peeqo Image <a href="https://drive.google.com/open?id=1vhpJBGI-H_dQHpOMqP2HLKqqHAAke6mQ">here</a> (~2GB download)
 2. Download Etcher <a href="https://www.balena.io/etcher/">https://www.balena.io/etcher/</a>
 3. Insert included micro SD card into your computer (minimum 8GB)
 4. Launch BalenaEtcher
@@ -163,9 +163,9 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
     * `ssh -lpi 192.168.1.1`
     * Enter password: `peeqo`
   * Expand Filesystem:
-    * sudo raspi-config
+    * `sudo raspi-config`
     * Advanced Options -> Expand Filesystem -> Yes
-    * sudo reboot -h now or Select Yes when asked to reboot
+    * `sudo reboot -h now` or Select Yes when asked to reboot
   * SSH into Peeqo:
     * `ssh -lpi 192.168.1.1`
     * Enter password: `peeqo`
@@ -182,13 +182,14 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
     * `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`
     * Add in your wifi network SSID 
     * Add in your wifi network password
+    * You can add multiple wifi networks like [this](https://raspberrypi.stackexchange.com/questions/11631/how-to-setup-multiple-wifi-networks)
   * Replace Peeqo adhoc network with wifi network
     * `sudo cp /etc/network/interfaces-wifi /etc/network/interfaces`
-    * Following this, the pi will no longer broadcast an ad-hoc network but will connect to your wifi network instead
+    * Following this, the pi will no longer broadcast an ad-hoc network but will connect to the defined wifi network instead
 5. **Pull latest changes from github**
   * `sudo reboot -h now`
   * SSH into the pi or use the terminal on the pi (if you have a keyboard/mouse plugged in directly):
-    * **NOTE** to find the IP address of the pi, the easiest way would be to plug in a keyboard/mouse, open the terminal on the pi and enter `ifconfig wlan0`. The inet address is your pi's IP which you can use to SSH into the pi from a computer connected to the same network
+    * **NOTE** to find the IP address of the pi, the easiest way would be to plug in a keyboard/mouse, open the terminal on the pi and enter `ifconfig wlan0`. The displayed `inet` address is your pi's IP which you can use to SSH into the pi from a computer connected to the same network
     * You can also see the IP address of your computer. The IP address assigned to the PI by your router is likely in the neighbourhood of your computer. Try incrementing your computer's IP by one till you find your PI's IP
     * `ssh pi@<ip_address>`
   * `cd ~/peeqo/`
