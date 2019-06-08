@@ -210,14 +210,18 @@ If you have followed all the steps correctly, your peeqo should now connect to y
 1. The best way to see what is wrong is to open the console in the peeqo application to see the errors
 2. There are a few ways you can do this:
   a. Plug a keyboard into Peeqo. While the peeqo application is open, hit F12. This should open the console window. 
-  b. Launch the application is debug mode:
+  b. Launch the application in debug mode with keyboard:
     * Plug in a keyboard/mouse into Peeqo. Hit Alt+F4 to kill the current application (if its open).
     * Open the terminal on the pi:
       * `cd ~/peeqo/electron/`
       * `npm run debug`
-  c. SSH into the pi and launch debug mode:
+  c. Launch application in debug mode with SSH:
     * `ssh pi@<ip_address>`
+    * Kill existing peeqo application (if it is running)
+      * `ps aux | grep electron`
+      * This will return a list of electron processes.
+      * Find the process number of the one with `node /home/pi/peeqo/electron/node_modules/.bin/electron .`. It is usually the second one in the list
+      * `kill <process_number>`
     * `cd ~/peeqo/electron/`
     * `DISPLAY=:0 npm run debug` 
     * This will open the application on the pi. Hit Ctrl+c in ssh terminal to kill the application.
-    * **NOTE:** Make sure the application is not already running on the pi. If it is, you will need to kill it via ssh first.
