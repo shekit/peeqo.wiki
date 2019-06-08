@@ -1,4 +1,4 @@
-1. Peeqo, what is the weather in <city>?
+1. Peeqo, what is the weather in `<city>`?
 2. Peeqo, set a timer for x seconds
 3. Peeqo, set a timer for x minutes
 4. Peeqo, set a timer for x hours
