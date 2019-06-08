@@ -7,6 +7,7 @@
 4. [Setup Dialogflow](#step-4-setup-dialogflow)
 5. [Setup Weather API](#step-5-setup-openweather-api)
 6. [Setup GIF API](#step-6-setup-giphy-api)
+7. [Software Setup](#step-7-software-setup)
 
 # Step 0: Unboxing
 
@@ -134,7 +135,7 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 3. Enter any name for 'Your App Name' and a short description under 'App Description' and click 'Create New App'
 4. This will generate an API key and display it to you. You will use this key in a following step.
 
-# Step 7: Final Setup
+# Step 7: Software Setup
 
 1. **Plug in 12V DC adapter and power up Peeqo**
 2. **Connect to Peeqo network:**
