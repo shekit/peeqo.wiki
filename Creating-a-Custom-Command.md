@@ -8,7 +8,7 @@ In this video you'll create a personal version of the project so you can easily 
 
 # Step 2: Understanding the folder structure
 
-In this step, you'll understand the folder structure so you know how the app is structured
+In this step, you'll understand the folder structure so you know how the app is setup
 
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/C7cUjR4cdNs/0.jpg)](http://www.youtube.com/watch?v=C7cUjR4cdNs "Understanding the folder structure")<br/>
 
