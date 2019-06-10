@@ -2,7 +2,7 @@ Everything you need to know to start writing your own Peeqo skills!
 
 # Step 1: Creating your own version of the project
 
-In this video you'll create your own forked version of the project so you can easily create your own skills and run them on your Robot. You'll also be able to pull new updates from the original repo.
+In this video you'll create a personal version of the project so you can easily create your own skills and run them on your Robot. You'll also be able to pull new updates from the original repo at any time.
 
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/ZtP60EzzSYw/0.jpg)](http://www.youtube.com/watch?v=ZtP60EzzSYw "Creating your own version of the project")<br/>
 
