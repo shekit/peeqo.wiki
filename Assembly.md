@@ -247,3 +247,11 @@ Peeqo uses Google's dialogflow for Speech-to-text. You can replace this with ano
 * You can shut down Peeqo in a few ways:
   * Long pressing the button on the rear right side (when Peeqo is facing you). This will work only if the Peeqo app is running.
   * SSH into peeqo or plug a keyboard in and run: `sudo shutdown -h now`
+
+# Step 10: Next Steps:
+
+Add your own [custom commands](creating-a-custom-command)
+
+I strongly suggest having a look at the videos to add your own custom commands to better understand all the parts. 
+
+It covers everything from setting up your own project version, folder structure, understanding dialogflow, writing code, creating custom servo movements and much more.
